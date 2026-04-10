@@ -1,0 +1,223 @@
+:root {
+    --burgundy: #6D1A2C;
+    --gold: #A67C2E; 
+    --ivory: #F7F2EC;
+    --dark-text: #2D0A12;
+    --light-cream: #FFFAF0; 
+}
+
+body {
+    font-family: 'Playfair Display', serif, Arial;
+    background-color: var(--ivory);
+    color: var(--dark-text);
+    margin: 0;
+}
+
+header {
+    background-color: var(--burgundy);
+    color: var(--light-cream); 
+    text-align: center;
+    padding: 4rem 1rem 2.5rem 1rem; 
+    border-bottom: 4px solid var(--gold);
+    background-image: 
+        linear-gradient(to bottom, rgba(109, 26, 44, 0.95), rgba(71, 15, 27, 0.98)),
+        url('/Fake_Store/images/categoria1.webp'); 
+    background-size: cover;
+    background-blend-mode: multiply;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem; 
+    letter-spacing: 6px; 
+    text-transform: uppercase;
+    font-weight: bold;
+    color: white; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); 
+}
+
+header p {
+    color: var(--light-cream); 
+    font-style: italic;
+    font-size: 1.1rem;
+    margin: 15px 0 30px 0;
+    opacity: 0.9;
+}
+
+
+.navbar {
+    margin-top: 25px;
+    max-width: 800px; 
+    margin: 0 auto;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+}
+
+.nav-link {
+    color: var(--light-cream); 
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1.8px;
+    padding: 10px 20px;
+    transition: all 0.4s ease;
+    border-radius: 50px;
+    border: 1px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.nav-link.active {
+    background-color: white;
+    color: var(--burgundy);
+    font-weight: bold;
+    transform: scale(0.95);
+}
+
+
+#productos-seccion {
+    max-width: 1200px;
+    margin: 60px auto; 
+    padding: 0 20px;
+}
+
+#titulo-catalogo {
+    text-align: center;
+    color: var(--burgundy);
+    border-bottom: 2px solid var(--gold);
+    display: block; 
+    width: fit-content;
+    margin: 0 auto 40px auto;
+    padding-bottom: 15px;
+    font-size: 2.4rem; 
+    letter-spacing: 8px; 
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 35px; 
+    margin-top: 40px;
+    min-height: 800px;
+}
+
+article {
+    background-color: white;
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 12px; 
+    text-align: center;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+article:hover {
+    box-shadow: 0 15px 35px rgba(109, 26, 44, 0.12); 
+    border-color: rgba(201, 161, 74, 0.4);
+    transform: translateY(-5px); 
+}
+
+article figure {
+    margin: 0 0 20px 0;
+    overflow: hidden;
+    border-radius: 8px; 
+}
+
+article img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain; 
+    background-color: white; 
+    transition: transform 0.6s ease;
+}
+
+article:hover img {
+    transform: scale(1.08);
+}
+
+article h2 { 
+    color: var(--burgundy);
+    font-size: 1.15rem;
+    margin: 15px 0 10px 0;
+    height: 45px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.descripcion {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    height: 60px; 
+    overflow: hidden;
+}
+
+.precio {
+    color: var(--gold); 
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: auto 0 20px 0; 
+}
+
+button {
+    background-color: var(--burgundy);
+    color: var(--ivory);
+    border: 2px solid var(--burgundy);
+    padding: 12px 25px;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    border-radius: 25px; 
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: transparent;
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+footer {
+    background-color: var(--dark-text);
+    color: var(--ivory);
+    text-align: center;
+    padding: 30px;
+    margin-top: 70px;
+}
+
+
+article {
+    animation: reveladoVitrina 1s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+    backface-visibility: hidden; 
+}
+
+@keyframes reveladoVitrina {
+    0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
